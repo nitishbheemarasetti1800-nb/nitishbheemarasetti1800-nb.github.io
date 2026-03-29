@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Nitish Bheemarasetti — Salesforce Administrator & Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#0a0a0f;--bg2:#111118;--bg3:#16161f;--accent:#00d4ff;--accent2:#7b6cff;--accent3:#00ffb3;--text:#e8e8f0;--muted:#8888aa;--border:rgba(255,255,255,0.07);--card:rgba(255,255,255,0.03)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:15px;line-height:1.7;overflow-x:hidden}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:20px 60px;background:rgba(10,10,15,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Space Mono',monospace;font-size:14px;color:var(--accent);letter-spacing:0.1em}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{font-family:'Space Mono',monospace;font-size:12px;color:var(--muted);text-decoration:none;letter-spacing:0.08em;text-transform:uppercase;transition:color 0.2s}
+.nav-links a:hover{color:var(--accent)}
+.hero{min-height:100vh;display:flex;align-items:center;padding:120px 60px 80px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 80% 50%,rgba(0,212,255,0.06) 0%,transparent 70%),radial-gradient(ellipse 40% 60% at 20% 80%,rgba(123,108,255,0.08) 0%,transparent 70%)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.02) 1px,transparent 1px);background-size:60px 60px}
+.hero-content{position:relative;z-index:1;max-width:800px}
+.hero-tag{display:inline-block;font-family:'Space Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:0.2em;text-transform:uppercase;padding:6px 14px;border:1px solid rgba(0,212,255,0.3);border-radius:2px;margin-bottom:28px;animation:fadeUp 0.6s ease both}
+.hero-name{font-family:'Syne',sans-serif;font-size:clamp(52px,7vw,88px);font-weight:800;line-height:1;letter-spacing:-0.02em;margin-bottom:16px;animation:fadeUp 0.6s ease 0.1s both}
+.hero-name span{background:linear-gradient(135deg,var(--accent) 0%,var(--accent2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-title{font-family:'Syne',sans-serif;font-size:clamp(18px,2.5vw,26px);font-weight:500;color:var(--muted);margin-bottom:28px;animation:fadeUp 0.6s ease 0.2s both}
+.hero-desc{font-size:16px;color:var(--muted);max-width:560px;line-height:1.8;margin-bottom:44px;animation:fadeUp 0.6s ease 0.3s both}
+.hero-links{display:flex;gap:16px;flex-wrap:wrap;animation:fadeUp 0.6s ease 0.4s both}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;background:var(--accent);color:#000;font-family:'Space Mono',monospace;font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none;border-radius:2px;transition:all 0.2s}
+.btn-primary:hover{background:#fff;transform:translateY(-2px)}
+.btn-secondary{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;background:transparent;color:var(--text);font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none;border:1px solid var(--border);border-radius:2px;transition:all 0.2s}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+.hero-badges{position:absolute;right:60px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px}
+.badge-pill{display:flex;align-items:center;gap:10px;padding:10px 18px;background:var(--card);border:1px solid var(--border);border-radius:40px;font-size:13px;white-space:nowrap}
+.badge-dot{width:8px;height:8px;border-radius:50%;background:var(--accent3);box-shadow:0 0 8px var(--accent3);animation:pulse 2s ease infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.8)}}
+section{padding:100px 60px;position:relative}
+.section-label{font-family:'Space Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:12px}
+.section-label::after{content:'';flex:1;max-width:60px;height:1px;background:var(--accent);opacity:0.4}
+.section-title{font-family:'Syne',sans-serif;font-size:clamp(32px,4vw,52px);font-weight:800;letter-spacing:-0.02em;margin-bottom:60px;line-height:1.1}
+#about{background:var(--bg2)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.about-text p{color:var(--muted);font-size:16px;line-height:1.9;margin-bottom:20px}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:40px}
+.stat{background:var(--bg3);padding:28px 24px;border:1px solid var(--border)}
+.stat-num{font-family:'Syne',sans-serif;font-size:36px;font-weight:800;color:var(--accent);line-height:1;margin-bottom:6px}
+.stat-label{font-size:13px;color:var(--muted)}
+.cert-list{display:flex;flex-direction:column;gap:12px}
+.cert-item{display:flex;align-items:center;gap:14px;padding:16px 20px;background:var(--card);border:1px solid var(--border);border-radius:4px;font-size:14px}
+#skills{background:var(--bg)}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2px}
+.skill-category{background:var(--bg2);border:1px solid var(--border);padding:32px 28px;position:relative;overflow:hidden;transition:border-color 0.3s}
+.skill-category:hover{border-color:rgba(0,212,255,0.3)}
+.skill-cat-title{font-family:'Space Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:20px}
+.skill-tags{display:flex;flex-wrap:wrap;gap:8px}
+.skill-tag{padding:5px 12px;background:rgba(0,212,255,0.06);border:1px solid rgba(0,212,255,0.15);border-radius:2px;font-size:12px;color:var(--text);font-family:'Space Mono',monospace}
+#experience{background:var(--bg2)}
+.timeline{position:relative;padding-left:32px}
+.timeline::before{content:'';position:absolute;left:0;top:8px;bottom:0;width:1px;background:linear-gradient(to bottom,var(--accent),transparent)}
+.timeline-item{position:relative;margin-bottom:56px;padding-bottom:56px;border-bottom:1px solid var(--border)}
+.timeline-item:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none}
+.timeline-dot{position:absolute;left:-38px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+.timeline-meta{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;flex-wrap:wrap;gap:8px}
+.timeline-role{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;margin-bottom:4px}
+.timeline-company{font-size:14px;color:var(--accent);font-family:'Space Mono',monospace}
+.timeline-date{font-family:'Space Mono',monospace;font-size:12px;color:var(--muted);padding:4px 12px;border:1px solid var(--border);border-radius:20px;white-space:nowrap}
+.timeline-desc{color:var(--muted);font-size:14px;line-height:1.8;margin-top:14px}
+.timeline-bullets{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.timeline-bullets li{display:flex;gap:10px;color:var(--muted);font-size:14px;line-height:1.6}
+.timeline-bullets li::before{content:'→';color:var(--accent);flex-shrink:0;margin-top:1px}
+#projects{background:var(--bg)}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:2px}
+.project-card{background:var(--bg2);border:1px solid var(--border);padding:36px 32px;position:relative;overflow:hidden;transition:all 0.3s}
+.project-card:hover{border-color:rgba(0,212,255,0.25);transform:translateY(-4px)}
+.project-type{font-family:'Space Mono',monospace;font-size:10px;color:var(--accent2);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:14px}
+.project-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;margin-bottom:12px;line-height:1.2}
+.project-desc{color:var(--muted);font-size:14px;line-height:1.7;margin-bottom:24px}
+.project-tech{display:flex;flex-wrap:wrap;gap:6px}
+.tech-tag{padding:3px 10px;background:rgba(123,108,255,0.08);border:1px solid rgba(123,108,255,0.2);border-radius:2px;font-size:11px;color:var(--accent2);font-family:'Space Mono',monospace}
+.project-link{position:absolute;top:28px;right:28px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:50%;color:var(--muted);text-decoration:none;font-size:14px;transition:all 0.2s}
+.project-link:hover{border-color:var(--accent);color:var(--accent)}
+#publication{background:var(--bg2)}
+.pub-card{background:var(--bg3);border:1px solid var(--border);border-left:3px solid var(--accent);padding:36px 40px;max-width:800px}
+.pub-title{font-family:'Syne',sans-serif;font-size:22px;font-weight:700;margin-bottom:12px;line-height:1.3}
+.pub-journal{font-family:'Space Mono',monospace;font-size:12px;color:var(--accent);margin-bottom:8px}
+.pub-meta{font-size:13px;color:var(--muted);margin-bottom:20px}
+.pub-doi{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;background:rgba(0,212,255,0.06);border:1px solid rgba(0,212,255,0.2);border-radius:2px;font-family:'Space Mono',monospace;font-size:12px;color:var(--accent);text-decoration:none;transition:all 0.2s}
+.pub-doi:hover{background:rgba(0,212,255,0.12)}
+#education{background:var(--bg)}
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.edu-card{background:var(--bg2);border:1px solid var(--border);padding:36px 32px;transition:border-color 0.3s}
+.edu-card:hover{border-color:rgba(0,212,255,0.3)}
+.edu-degree{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;margin-bottom:8px;line-height:1.3}
+.edu-school{font-family:'Space Mono',monospace;font-size:12px;color:var(--accent);margin-bottom:6px}
+.edu-year{font-size:13px;color:var(--muted)}
+#contact{background:var(--bg2);text-align:center}
+.contact-inner{max-width:600px;margin:0 auto}
+.contact-text{color:var(--muted);font-size:16px;line-height:1.8;margin-bottom:48px}
+.contact-links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:60px}
+.contact-item{display:flex;align-items:center;gap:10px;padding:14px 24px;background:var(--card);border:1px solid var(--border);border-radius:2px;font-family:'Space Mono',monospace;font-size:12px;color:var(--text);text-decoration:none;transition:all 0.2s}
+.contact-item:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+footer{padding:28px 60px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;background:var(--bg)}
+.footer-text{font-family:'Space Mono',monospace;font-size:11px;color:var(--muted)}
+.footer-accent{color:var(--accent)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:900px){nav{padding:18px 28px}section{padding:80px 28px}.hero{padding:120px 28px 80px}.hero-badges{display:none}.about-grid{grid-template-columns:1fr;gap:48px}.edu-grid{grid-template-columns:1fr}footer{padding:24px 28px;flex-direction:column;gap:8px;text-align:center}}
+@media(max-width:600px){.nav-links{display:none}.projects-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo">NB_</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-tag">&#x25CF; Available for opportunities</div>
+    <h1 class="hero-name">Nitish<br/><span>Bheemarasetti</span></h1>
+    <p class="hero-title">Salesforce Administrator &amp; Developer</p>
+    <p class="hero-desc">ADM-201 certified with 2+ years managing enterprise CRM environments for global clients including AMD and Ericsson. Based in St. Louis, MO.</p>
+    <div class="hero-links">
+      <a href="mailto:nitishb101999@gmail.com" class="btn-primary">&#9993; Get in touch</a>
+      <a href="https://linkedin.com/in/nitish-bheemarasetti-025710152" target="_blank" class="btn-secondary">LinkedIn ↗</a>
+      <a href="https://github.com/nitishbheemarasetti1800-nb" target="_blank" class="btn-secondary">GitHub ↗</a>
+    </div>
+  </div>
+  <div class="hero-badges">
+    <div class="badge-pill"><div class="badge-dot"></div> Salesforce ADM-201</div>
+    <div class="badge-pill"><div class="badge-dot" style="background:#7b6cff;box-shadow:0 0 8px #7b6cff"></div> AWS Cloud Practitioner</div>
+    <div class="badge-pill"><div class="badge-dot" style="background:#00ffb3;box-shadow:0 0 8px #00ffb3;animation-delay:0.5s"></div> MS IT Management</div>
+    <div class="badge-pill"><div class="badge-dot" style="background:#ff6c6c;box-shadow:0 0 8px #ff6c6c;animation-delay:1s"></div> Agentforce</div>
+  </div>
+</section>
+<section id="about">
+  <div class="section-label">01 &mdash; About</div>
+  <h2 class="section-title">Who I am</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a Salesforce Administrator and Developer with hands-on enterprise experience supporting global clients at Tata Consultancy Services, where I managed 500+ users across AMD and Ericsson operations.</p>
+      <p>Currently working at Kronocode Solutions as a Business Systems Analyst, I specialize in keeping Salesforce orgs clean, efficient, and fully adopted — from day-to-day user support to automation, data migrations, and executive dashboards.</p>
+      <p>I'm also an iOS developer building Doc Dino, a pet health tracking app in Swift/SwiftUI, and a published researcher in image processing and facial recognition.</p>
+      <div class="about-stats">
+        <div class="stat"><div class="stat-num">2+</div><div class="stat-label">Years Salesforce Experience</div></div>
+        <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Users Managed (AMD)</div></div>
+        <div class="stat"><div class="stat-num">1M+</div><div class="stat-label">Records Migrated</div></div>
+        <div class="stat"><div class="stat-num">95%</div><div class="stat-label">SLA Compliance Achieved</div></div>
+      </div>
+    </div>
+    <div>
+      <p style="font-family:'Space Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:20px;">Certifications</p>
+      <div class="cert-list">
+        <div class="cert-item">&#9729; Salesforce Certified Administrator (ADM-201)</div>
+        <div class="cert-item">&#9729; AWS Certified Cloud Practitioner</div>
+        <div class="cert-item">&#9874; AI with Machine Learning &amp; Deep Learning</div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="skills">
+  <div class="section-label">02 &mdash; Skills</div>
+  <h2 class="section-title">Technical expertise</h2>
+  <div class="skills-grid reveal">
+    <div class="skill-category"><div class="skill-cat-title">Salesforce Administration</div><div class="skill-tags"><span class="skill-tag">User Management</span><span class="skill-tag">Permission Sets</span><span class="skill-tag">Profiles</span><span class="skill-tag">Role Hierarchy</span><span class="skill-tag">OWD</span><span class="skill-tag">Sharing Rules</span><span class="skill-tag">Field-Level Security</span></div></div>
+    <div class="skill-category"><div class="skill-cat-title">Automation &amp; Config</div><div class="skill-tags"><span class="skill-tag">Flows</span><span class="skill-tag">Workflow Rules</span><span class="skill-tag">Process Builder</span><span class="skill-tag">Approval Processes</span><span class="skill-tag">Validation Rules</span><span class="skill-tag">Formula Fields</span><span class="skill-tag">Dynamic Forms</span></div></div>
+    <div class="skill-category"><div class="skill-cat-title">Development</div><div class="skill-tags"><span class="skill-tag">Apex</span><span class="skill-tag">LWC</span><span class="skill-tag">SOQL</span><span class="skill-tag">Visualforce</span><span class="skill-tag">Agentforce</span><span class="skill-tag">Python</span><span class="skill-tag">Swift/SwiftUI</span></div></div>
+    <div class="skill-category"><div class="skill-cat-title">Data &amp; Reporting</div><div class="skill-tags"><span class="skill-tag">Data Loader</span><span class="skill-tag">Data Migration</span><span class="skill-tag">Deduplication</span><span class="skill-tag">Reports &amp; Dashboards</span><span class="skill-tag">Power BI</span><span class="skill-tag">ETL</span></div></div>
+    <div class="skill-category"><div class="skill-cat-title">Platforms &amp; Clouds</div><div class="skill-tags"><span class="skill-tag">Sales Cloud</span><span class="skill-tag">Service Cloud</span><span class="skill-tag">Experience Cloud</span><span class="skill-tag">Agentforce</span><span class="skill-tag">AWS</span><span class="skill-tag">Sandbox Mgmt</span></div></div>
+    <div class="skill-category"><div class="skill-cat-title">Tools &amp; Methods</div><div class="skill-tags"><span class="skill-tag">ServiceNow</span><span class="skill-tag">JIRA</span><span class="skill-tag">Git</span><span class="skill-tag">CI/CD</span><span class="skill-tag">Change Sets</span><span class="skill-tag">Agile/Scrum</span></div></div>
+  </div>
+</section>
+<section id="experience">
+  <div class="section-label">03 &mdash; Experience</div>
+  <h2 class="section-title">Where I've worked</h2>
+  <div class="timeline">
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-meta">
+        <div><div class="timeline-role">Salesforce Administrator / Business Systems Analyst</div><div class="timeline-company">Kronocode Solutions &mdash; Sheridan, WY (Remote)</div></div>
+        <div class="timeline-date">Jan 2026 &mdash; Present</div>
+      </div>
+      <ul class="timeline-bullets">
+        <li>Primary Salesforce admin for B2B clients — user provisioning, permission sets, profiles, role hierarchy</li>
+        <li>Handle onboarding/offboarding including record reassignment and ownership transfers</li>
+        <li>Build and maintain executive dashboards tracking pipeline health and SLA compliance across 5+ departments</li>
+        <li>Configure Flows, validation rules, approval processes, and coordinate sandbox testing and release readiness</li>
+      </ul>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-dot" style="background:var(--accent2);box-shadow:0 0 12px var(--accent2)"></div>
+      <div class="timeline-meta">
+        <div><div class="timeline-role">Systems Engineer — Salesforce Administrator &amp; Developer</div><div class="timeline-company">Tata Consultancy Services &mdash; Hyderabad, India</div></div>
+        <div class="timeline-date">Nov 2021 &mdash; Sep 2023</div>
+      </div>
+      <div class="timeline-desc">Clients: AMD (primary) &amp; Ericsson</div>
+      <ul class="timeline-bullets">
+        <li>Managed Salesforce Service Cloud org for AMD — primary admin for 500+ users across 3 global regions</li>
+        <li>Configured Omni-Channel, multi-level case routing, escalation frameworks — achieving 95%+ SLA compliance</li>
+        <li>Executed 1M+ record data migrations with zero data loss using ETL best practices and Data Loader</li>
+        <li>Built executive dashboards reducing reporting cycle time by 40%</li>
+        <li>Contributed to Agentforce AI agents for internal IT helpdesk and customer-facing AMD website support</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section id="projects">
+  <div class="section-label">04 &mdash; Projects</div>
+  <h2 class="section-title">What I've built</h2>
+  <div class="projects-grid">
+    <div class="project-card reveal"><a href="https://github.com/nitishbheemarasetti1800-nb/student-attendance-system" target="_blank" class="project-link">↗</a><div class="project-type">Professional &mdash; TCS / AMD</div><div class="project-title">Internal IT Support AI Agent</div><div class="project-desc">Agentforce-powered IT helpdesk agent handling password resets, access requests, and HR policy queries for AMD employees.</div><div class="project-tech"><span class="tech-tag">Agentforce</span><span class="tech-tag">Flows</span><span class="tech-tag">Apex</span><span class="tech-tag">Service Cloud</span></div></div>
+    <div class="project-card reveal"><a href="https://github.com/nitishbheemarasetti1800-nb/student-attendance-system" target="_blank" class="project-link">↗</a><div class="project-type">Professional &mdash; TCS / AMD</div><div class="project-title">Customer-Facing Support Agent</div><div class="project-desc">Customer-facing Agentforce agent on AMD's website for product troubleshooting, warranty questions, RMA requests, and FAQs.</div><div class="project-tech"><span class="tech-tag">Agentforce</span><span class="tech-tag">Experience Cloud</span><span class="tech-tag">Flows</span><span class="tech-tag">Apex</span></div></div>
+    <div class="project-card reveal"><a href="https://github.com/nitishbheemarasetti1800-nb" target="_blank" class="project-link">↗</a><div class="project-type">Personal &mdash; In Development</div><div class="project-title">Doc Dino</div><div class="project-desc">iOS app for pet owners to track health records, behavioral observations, and medical history. Architected for AI-powered symptom analysis.</div><div class="project-tech"><span class="tech-tag">Swift</span><span class="tech-tag">SwiftUI</span><span class="tech-tag">Xcode</span></div></div>
+    <div class="project-card reveal"><a href="https://github.com/nitishbheemarasetti1800-nb/student-attendance-system" target="_blank" class="project-link">↗</a><div class="project-type">Academic &mdash; B.Tech Final Year</div><div class="project-title">Facial Recognition Attendance System</div><div class="project-desc">Contactless automated student attendance using facial recognition on Raspberry Pi 4 — 95%+ accuracy. Published in IJREAM journal.</div><div class="project-tech"><span class="tech-tag">Python</span><span class="tech-tag">OpenCV</span><span class="tech-tag">Raspberry Pi 4</span><span class="tech-tag">LBPH</span><span class="tech-tag">Pandas</span></div></div>
+    <div class="project-card reveal"><a href="https://github.com/nitishbheemarasetti1800-nb/line-following-robot" target="_blank" class="project-link">↗</a><div class="project-type">Hardware &mdash; Physical Computing</div><div class="project-title">Line Following Robot</div><div class="project-desc">Raspberry Pi-powered autonomous robot that follows a dark line using dual IR sensors and Python gpiozero with real-time motor correction.</div><div class="project-tech"><span class="tech-tag">Raspberry Pi</span><span class="tech-tag">Python</span><span class="tech-tag">gpiozero</span><span class="tech-tag">IR Sensors</span></div></div>
+    <div class="project-card reveal"><a href="https://github.com/nitishbheemarasetti1800-nb/temperature-humidity-monitor" target="_blank" class="project-link">↗</a><div class="project-type">Hardware &mdash; IoT / ECIL Internship</div><div class="project-title">Temperature &amp; Humidity Monitor</div><div class="project-desc">Real-time IoT environmental monitoring system using Arduino and DHT11 sensor with live data on a 16x2 LCD. Built at ECIL (Govt. of India).</div><div class="project-tech"><span class="tech-tag">Arduino</span><span class="tech-tag">DHT11</span><span class="tech-tag">Embedded C</span><span class="tech-tag">LCD Display</span></div></div>
+  </div>
+</section>
+<section id="publication">
+  <div class="section-label">05 &mdash; Research</div>
+  <h2 class="section-title">Published work</h2>
+  <div class="pub-card reveal">
+    <div class="pub-title">Implementation of a Wireless Communication Based Student Attendance System</div>
+    <div class="pub-journal">International Journal for Research in Engineering Application &amp; Management (IJREAM)</div>
+    <div class="pub-meta">Vol. 07, Issue 02 &mdash; May 2021 &mdash; ISSN: 2454-9150 &mdash; Peer Reviewed<br/>Indexed: UGC, Google Scholar, Thomson Reuters, Crossref</div>
+    <a href="https://doi.org/10.35291/2454-9150.2021.0208" target="_blank" class="pub-doi">DOI: 10.35291/2454-9150.2021.0208 ↗</a>
+  </div>
+</section>
+<section id="education">
+  <div class="section-label">06 &mdash; Education</div>
+  <h2 class="section-title">Academic background</h2>
+  <div class="edu-grid reveal">
+    <div class="edu-card"><div class="edu-degree">Master of Science<br/>Information Technology Management</div><div class="edu-school">Webster University — Saint Louis, MO</div><div class="edu-year">2025</div></div>
+    <div class="edu-card"><div class="edu-degree">Bachelor of Technology<br/>Electronics &amp; Communication Engineering</div><div class="edu-school">Lovely Professional University — India</div><div class="edu-year">2021</div></div>
+  </div>
+</section>
+<section id="contact">
+  <div class="section-label" style="justify-content:center">07 &mdash; Contact</div>
+  <h2 class="section-title">Let's connect</h2>
+  <div class="contact-inner">
+    <p class="contact-text">I'm currently open to Salesforce Administrator and related roles. If you'd like to discuss an opportunity or just say hello, reach out through any of the channels below.</p>
+    <div class="contact-links">
+      <a href="mailto:nitishb101999@gmail.com" class="contact-item">&#9993; nitishb101999@gmail.com</a>
+      <a href="tel:2163029770" class="contact-item">&#9990; 216-302-9770</a>
+      <a href="https://linkedin.com/in/nitish-bheemarasetti-025710152" target="_blank" class="contact-item">in LinkedIn</a>
+      <a href="https://github.com/nitishbheemarasetti1800-nb" target="_blank" class="contact-item">{} GitHub</a>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="footer-text">&#169; 2026 <span class="footer-accent">Nitish Bheemarasetti</span></div>
+  <div class="footer-text">St. Louis, MO &mdash; <span class="footer-accent">Open to opportunities</span></div>
+</footer>
+<script>
+const observer=new IntersectionObserver((entries)=>{entries.forEach((entry,i)=>{if(entry.isIntersecting){setTimeout(()=>entry.target.classList.add('visible'),i*80);observer.unobserve(entry.target)}})},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+const sections=document.querySelectorAll('section[id]');
+const navLinks=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{let current='';sections.forEach(s=>{if(window.scrollY>=s.offsetTop-100)current=s.getAttribute('id')});navLinks.forEach(l=>{l.style.color=l.getAttribute('href')==='#'+current?'var(--accent)':''})});
+</script>
+</body>
+  </html>
